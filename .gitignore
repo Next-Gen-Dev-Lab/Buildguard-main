@@ -225,3 +225,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Angular/Node
+node_modules/
+.angular/
+dist/
+tmp/
+
