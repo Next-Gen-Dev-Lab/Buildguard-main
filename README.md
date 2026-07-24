@@ -1,90 +1,59 @@
-# BuildGuard-AI
+# Buildguard
 
-Site Blueprint & Safety Compliance Engine — a Python/FastAPI microservice that
-analyzes construction site inspection reports against blueprint safety
-documents and municipal safety rules, detects violations via a RAG pipeline
-(Nous Hermes), and generates structured warning notices (OpenClaw).
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.6.
 
-Consumed by a Spring Boot backend; not exposed directly to the internet.
+## Development server
 
-## Folder structure
-
-```
-BuildGuard-AI/
-├── app.py                  # FastAPI entrypoint — wiring only, no logic
-├── requirements.txt
-├── .env.example             # copy to .env and fill in real values
-├── config/
-│   └── config.py             # typed settings, loaded once via lru_cache
-├── api/
-│   ├── health.py              # GET /health, GET /status
-│   ├── analyze.py              # POST /analyze          (Phase 13)
-│   └── warning.py              # POST /warning           (Phase 13)
-├── services/
-│   ├── s3_service.py            # fetch blueprint/manual PDFs   (Phase 3)
-│   ├── pdf_service.py            # extract + clean PDF text      (Phase 4)
-│   ├── chunk_service.py           # LangChain text splitting       (Phase 5)
-│   ├── embedding_service.py        # embeddings generation           (Phase 6)
-│   ├── vector_service.py            # FAISS index lifecycle            (Phase 7)
-│   ├── rds_service.py                 # inspection/worker/schedule data (Phase 8)
-│   ├── prompt_service.py               # prompt construction             (Phase 9)
-│   ├── llm_service.py                   # RAG orchestration + Nous Hermes (Phase 10-11)
-│   └── warning_service.py                # OpenClaw notice generation      (Phase 12)
-├── models/
-│   ├── request_model.py
-│   └── response_model.py
-├── vector_db/                # persisted FAISS index (gitignored)
-└── uploads/                  # local scratch space for downloaded PDFs (gitignored)
-```
-
-## Local setup
+To start a local development server, run:
 
 ```bash
-python3.11 -m venv venv
-source venv/bin/activate          # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env              # then fill in AWS/RDS/LLM credentials
-uvicorn app:app --reload --port 8000
+ng serve
 ```
 
-Verify it's up:
+Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+
+## Code scaffolding
+
+Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
 
 ```bash
-curl http://localhost:8000/health
-curl http://localhost:8000/status
+ng generate component component-name
 ```
 
-Swagger docs (auto-generated once analyze/warning routers land in Phase 13):
-`http://localhost:8000/docs`
+For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
 
-## Build order
+```bash
+ng generate --help
+```
 
-This project is implemented phase by phase (see project spec). Each phase's
-service is independently testable before the next one is wired in:
+## Building
 
-1. Architecture (done)
-2. Project setup (done — this commit)
-3. `s3_service.py` — S3 document retrieval
-4. `pdf_service.py` — PDF text extraction
-5. `chunk_service.py` — document chunking
-6. `embedding_service.py` — embedding generation
-7. `vector_service.py` — FAISS index
-8. `rds_service.py` — Amazon RDS reads
-9. `prompt_service.py` — prompt engineering
-10. `llm_service.py` — LangChain RAG pipeline + Nous Hermes
-11. Violation detection logic (part of `llm_service.py`)
-12. `warning_service.py` — OpenClaw warning generation
-13. `api/analyze.py`, `api/warning.py` — FastAPI endpoints
-14. Postman test collection
-15. Spring Boot integration docs
-16. Deployment guide (local / EC2 / Docker)
+To build the project run:
 
-## Security notes
+```bash
+ng build
+```
 
-- This service is **read-only** against RDS by design — it never writes back,
-  which simplifies the security review and blast radius if compromised.
-- AWS credentials should come from an IAM role in EC2/ECS, not `.env`, once deployed.
-- `.env`, `vector_db/`, and `uploads/` are gitignored — never commit real
-  credentials or extracted site documents.
-# BuildGuard-GenAI
-GenAI microservice for BuildGuard Site Blueprint &amp; Safety Compliance Engine using FastAPI.
+This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+
+## Running unit tests
+
+To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+
+```bash
+ng test
+```
+
+## Running end-to-end tests
+
+For end-to-end (e2e) testing, run:
+
+```bash
+ng e2e
+```
+
+Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+
+## Additional Resources
+
+For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
