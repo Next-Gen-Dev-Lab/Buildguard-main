@@ -2,8 +2,17 @@ import { User } from '../models';
 
 export function mapApiUserToUser(res: any): User {
   let mappedRole: User['role'] = 'foreman';
-  if (res.role === 'ADMIN') mappedRole = 'admin';
-  else if (res.role === 'PROJECT_ENGINEER') mappedRole = 'engineer';
+  const roleUpper = String(res.role || '').toUpperCase();
+
+  if (roleUpper === 'ADMIN') {
+    mappedRole = 'admin';
+  } else if (roleUpper === 'PROJECT_ENGINEER') {
+    mappedRole = 'engineer';
+  } else if (roleUpper === 'SAFETY_INSPECTOR' || roleUpper === 'INSPECTOR') {
+    mappedRole = 'inspector';
+  } else if (roleUpper === 'FOREMAN') {
+    mappedRole = 'foreman';
+  }
 
   return {
     id: String(res.id || ''),
@@ -20,7 +29,8 @@ export function mapApiUserToUser(res: any): User {
 export function mapUserToApiRequest(u: User): any {
   let mappedRole = 'FOREMAN';
   if (u.role === 'admin') mappedRole = 'ADMIN';
-  else if (u.role === 'engineer' || u.role === 'inspector') mappedRole = 'PROJECT_ENGINEER';
+  else if (u.role === 'engineer') mappedRole = 'PROJECT_ENGINEER';
+  else if (u.role === 'inspector') mappedRole = 'SAFETY_INSPECTOR';
 
   return {
     fullName: u.name,
@@ -33,13 +43,14 @@ export function mapUserToApiRequest(u: User): any {
 export function mapRegistrationFormToApiRequest(form: any): any {
   let mappedRole = 'FOREMAN';
   if (form.role === 'admin') mappedRole = 'ADMIN';
-  else if (form.role === 'engineer' || form.role === 'inspector') mappedRole = 'PROJECT_ENGINEER';
+  else if (form.role === 'engineer') mappedRole = 'PROJECT_ENGINEER';
+  else if (form.role === 'inspector') mappedRole = 'SAFETY_INSPECTOR';
 
   return {
     fullName: form.fullName,
     email: form.email,
     password: form.password,
     role: mappedRole,
-    phone: form.mobileNumber || form.phone || ''
+    phone: form.phone || form.mobileNumber || ''
   };
 }
