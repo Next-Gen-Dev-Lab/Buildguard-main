@@ -42,24 +42,13 @@ export class RegisterComponent implements OnInit {
       phone: ['', [Validators.required, Validators.pattern(/^\+?[\d\s\-()]{7,15}$/)]],
       role: ['', Validators.required],
       password: ['', [Validators.required, Validators.minLength(6)]],
-      confirmPassword: ['', Validators.required],
       acceptTerms: [false, Validators.requiredTrue]
-    }, { validators: this.passwordMatchValidator });
+    });
 
     // Reactively calculate password strength
     this.registerForm.get('password')?.valueChanges.subscribe(val => {
       this.calculatePasswordStrength(val || '');
     });
-  }
-
-  // Custom validator for matching passwords
-  passwordMatchValidator(control: AbstractControl): { [key: string]: boolean } | null {
-    const password = control.get('password');
-    const confirmPassword = control.get('confirmPassword');
-    
-    if (!password || !confirmPassword) return null;
-    
-    return password.value === confirmPassword.value ? null : { mismatch: true };
   }
 
   calculatePasswordStrength(pass: string): void {

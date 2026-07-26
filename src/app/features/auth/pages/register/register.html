@@ -67,43 +67,27 @@
           </span>
         </div>
 
-        <div class="form-grid">
-          <!-- Password -->
-          <div class="form-group">
-            <label for="password">Password</label>
-            <div class="input-wrapper" [ngClass]="{'has-error': registerForm.get('password')?.touched && registerForm.get('password')?.invalid}">
-              <input type="password" id="password" formControlName="password" placeholder="Min. 6 chars">
-            </div>
-            
-            <!-- Password Strength Bar Indicator -->
-            <div class="strength-indicator-bar" *ngIf="registerForm.get('password')?.value">
-              <div class="strength-bar-fill" 
-                   [style.width.%]="passwordStrengthPercent"
-                   [ngClass]="passwordStrength"></div>
-              <span class="strength-label">Password strength: <span class="strength-text" [ngClass]="passwordStrength">{{ passwordStrength }}</span></span>
-            </div>
-
-            <span class="validation-message" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.hasError('required')">
-              Password is required
-            </span>
-            <span class="validation-message" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.hasError('minlength')">
-              Password must be at least 6 characters
-            </span>
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper" [ngClass]="{'has-error': registerForm.get('password')?.touched && registerForm.get('password')?.invalid}">
+            <input type="password" id="password" formControlName="password" placeholder="Min. 6 chars">
+          </div>
+          
+          <!-- Password Strength Bar Indicator -->
+          <div class="strength-indicator-bar" *ngIf="registerForm.get('password')?.value">
+            <div class="strength-bar-fill" 
+                 [style.width.%]="passwordStrengthPercent"
+                 [ngClass]="passwordStrength"></div>
+            <span class="strength-label">Password strength: <span class="strength-text" [ngClass]="passwordStrength">{{ passwordStrength }}</span></span>
           </div>
 
-          <!-- Confirm Password -->
-          <div class="form-group">
-            <label for="confirmPassword">Confirm Password</label>
-            <div class="input-wrapper" [ngClass]="{'has-error': (registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.invalid) || (registerForm.touched && registerForm.hasError('mismatch'))}">
-              <input type="password" id="confirmPassword" formControlName="confirmPassword" placeholder="Repeat password">
-            </div>
-            <span class="validation-message" *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.hasError('required')">
-              Confirm password is required
-            </span>
-            <span class="validation-message" *ngIf="registerForm.touched && registerForm.hasError('mismatch') && !registerForm.get('confirmPassword')?.hasError('required')">
-              Passwords do not match
-            </span>
-          </div>
+          <span class="validation-message" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.hasError('required')">
+            Password is required
+          </span>
+          <span class="validation-message" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.hasError('minlength')">
+            Password must be at least 6 characters
+          </span>
         </div>
 
         <!-- Accept Terms Checkbox -->
