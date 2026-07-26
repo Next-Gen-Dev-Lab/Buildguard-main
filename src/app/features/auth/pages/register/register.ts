@@ -24,7 +24,6 @@ export class RegisterComponent implements OnInit {
   roles = [
     { value: 'foreman', label: 'Site Foreman' },
     { value: 'engineer', label: 'Project Engineer' },
-    { value: 'inspector', label: 'Safety Inspector' },
     { value: 'admin', label: 'Safety Administrator (Admin)' }
   ];
 
