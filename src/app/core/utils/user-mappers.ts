@@ -8,8 +8,6 @@ export function mapApiUserToUser(res: any): User {
     mappedRole = 'admin';
   } else if (roleUpper === 'PROJECT_ENGINEER') {
     mappedRole = 'engineer';
-  } else if (roleUpper === 'SAFETY_INSPECTOR' || roleUpper === 'INSPECTOR') {
-    mappedRole = 'inspector';
   } else if (roleUpper === 'FOREMAN') {
     mappedRole = 'foreman';
   }
@@ -29,8 +27,7 @@ export function mapApiUserToUser(res: any): User {
 export function mapUserToApiRequest(u: User): any {
   let mappedRole = 'FOREMAN';
   if (u.role === 'admin') mappedRole = 'ADMIN';
-  else if (u.role === 'engineer') mappedRole = 'PROJECT_ENGINEER';
-  else if (u.role === 'inspector') mappedRole = 'SAFETY_INSPECTOR';
+  else if (u.role === 'engineer' || u.role === 'inspector') mappedRole = 'PROJECT_ENGINEER';
 
   return {
     fullName: u.name,
@@ -43,8 +40,7 @@ export function mapUserToApiRequest(u: User): any {
 export function mapRegistrationFormToApiRequest(form: any): any {
   let mappedRole = 'FOREMAN';
   if (form.role === 'admin') mappedRole = 'ADMIN';
-  else if (form.role === 'engineer') mappedRole = 'PROJECT_ENGINEER';
-  else if (form.role === 'inspector') mappedRole = 'SAFETY_INSPECTOR';
+  else if (form.role === 'engineer' || form.role === 'inspector') mappedRole = 'PROJECT_ENGINEER';
 
   return {
     fullName: form.fullName,
